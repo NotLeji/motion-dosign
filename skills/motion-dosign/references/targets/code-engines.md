@@ -9,8 +9,9 @@ Always lock `motion-brief.md` first. If the user has not chosen a tool yet, cons
   - Translate Color Roles, Typography Scale, and Easing tokens into `:root` CSS custom properties.
   - Map Shot List scenes to `<section class="scene">` inside `data-sequence` or a continuous camera world (`gm.camera`). **Overlap math:** each `data-transition` subtracts its length from the total (`sum(scene_durations) - sum(transition_durations) = target_total`; e.g., 5 scenes with four `0.5s` transitions need `22.0s` nominal sum to render `20.0s`).
   - Map Section 3 audio/BPM cues using Givemotion's beat cuts (`data-cuts="beats: ..."` or explicit timestamps) and audio tags per `givemotion`'s `references/media-audio.md`.
-  - Translate continuity hand-overs to `data-morph` across scenes or `gm.fly` within one scene.
-  - Follow the style-frame -> `npx givemotion check` -> `npx givemotion review` -> `npx givemotion render` loop; feed review visuals directly into Phase 5 (`critique-rubric.md`).
+  - Translate continuity hand-overs to `data-morph` across scenes or `gm.fly` within one scene. When clearing outgoing text before a `morph`, bring the incoming scene's hero in early (`0.10-0.16s` into the clip) to avoid a mid-morph dead-air gap.
+  - On scenes exiting via `push-*` transitions, assert headline exit with `gone-by` rather than `in-frame` in `data-expect`.
+  - Follow the style-frame -> `npx givemotion check video.html` -> `npx givemotion review video.html --brief motion-brief.md` (explicit `--brief` generates `beats.png` from `motion-brief.md`) -> `npx givemotion render` loop; feed review visuals directly into Phase 5 (`critique-rubric.md`).
 
 ### B. HyperFrames
 - **Installed Skill Check:** If a `hyperframes` skill is installed, invoke it for CLI/project syntax.
